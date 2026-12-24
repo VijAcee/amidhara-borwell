@@ -1,8 +1,16 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { FaHome, FaTools, FaImages, FaInfoCircle, FaBox, FaQuestionCircle, FaPhoneAlt, FaTimes, FaStar } from 'react-icons/fa'
 
 const Header = ({ onNavigate, currentPage = 'home' }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(currentPage !== 'home' || window.scrollY >= 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [currentPage])
 
   const scrollToSection = (id) => {
     if (onNavigate) {
@@ -19,25 +27,30 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
   const navLinks = [
     { id: 'home', label: 'Home', icon: FaHome, color: 'bg-blue-100 text-blue-700' },
     { id: 'services', label: 'Services', icon: FaTools, color: 'bg-sky-100 text-sky-700' },
-    { id: 'gallery', label: 'Gallery', icon: FaImages, color: 'bg-emerald-100 text-emerald-700' },
     { id: 'about', label: 'About', icon: FaInfoCircle, color: 'bg-indigo-100 text-indigo-700' },
     { id: 'product', label: 'Product', icon: FaBox, color: 'bg-purple-100 text-purple-700' },
-    { id: 'testimonials', label: 'Testimonials', icon: FaStar, color: 'bg-amber-100 text-amber-700' },
     { id: 'faq', label: 'FAQ', icon: FaQuestionCircle, color: 'bg-sky-100 text-sky-700' },
     { id: 'contact', label: 'Contact Us', icon: FaPhoneAlt, color: 'bg-rose-100 text-rose-700' },
   ]
 
   return (
     <>
-      <header className="fixed top-4 left-0 right-0 z-50 px-3 md:px-8">
-        <nav className="max-w-6xl mx-auto bg-white/95 backdrop-blur-md rounded-full px-5 py-3 shadow-2xl border border-blue-100/90 transition-all duration-300">
-          <div className="flex items-center justify-between">
-            
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[96vw] flex justify-center pointer-events-none">
+        <nav
+          className={`pointer-events-auto rounded-full overflow-hidden whitespace-nowrap transition-all duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${isScrolled
+              ? 'w-full max-w-[1220px] px-5 py-2.5 bg-white/40 backdrop-blur-md backdrop-saturate-150 border border-white/40 shadow-md'
+              : 'w-full max-w-[290px] px-4 py-2 bg-transparent border border-transparent shadow-none'
+            }`}
+        >
+          <div className={`flex items-center ${isScrolled ? 'justify-between gap-3 lg:gap-4' : 'justify-center'}`}>
             {/* Logo */}
-            <div className="flex items-center space-x-3 cursor-pointer" onClick={() => scrollToSection('home')}>
+            <div
+              className="flex items-center space-x-3 cursor-pointer shrink-0 whitespace-nowrap"
+              onClick={() => scrollToSection('home')}
+            >
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md overflow-hidden p-1 border border-blue-200">
                 <img
-                  src="/images/amidhara-logo-cutout.png"
+                  src="/images/amidhara-logo-cutout.webp"
                   alt="Amidhara Borewell Logo"
                   loading="lazy"
                   decoding="async"
@@ -46,22 +59,26 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">
+              <span className="text-xl md:text-2xl font-bold tracking-tight text-gray-900">
                 Amidhara <span className="text-blue-700">Borewell</span>
               </span>
             </div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-7">
+            <div
+              className={`hidden lg:flex items-center space-x-5 overflow-hidden whitespace-nowrap transition-all ease-out ${isScrolled
+                ? 'max-w-[650px] opacity-100 scale-100 pointer-events-auto duration-300 delay-100'
+                : 'max-w-0 opacity-0 scale-95 pointer-events-none duration-150 delay-0'
+                }`}
+            >
               {navLinks.filter(l => l.id !== 'contact').map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className={`text-sm font-semibold transition-colors relative py-1 ${
-                    currentPage === link.id
-                      ? 'text-blue-700 font-bold'
-                      : 'text-gray-700 hover:text-blue-700'
-                  }`}
+                  className={`text-sm font-semibold transition-colors relative py-1 shrink-0 ${currentPage === link.id
+                    ? 'text-blue-700 font-bold'
+                    : 'text-gray-700 hover:text-blue-700'
+                    }`}
                   aria-label={`Navigate to ${link.label} section`}
                 >
                   {link.label}
@@ -73,8 +90,13 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
             </div>
 
             {/* Desktop Right CTA */}
-            <div className="hidden md:flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-xs font-semibold text-gray-700 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
+            <div
+              className={`hidden lg:flex items-center space-x-3 overflow-hidden whitespace-nowrap transition-all ease-out ${isScrolled
+                ? 'max-w-[380px] opacity-100 scale-100 pointer-events-auto duration-300 delay-100'
+                : 'max-w-0 opacity-0 scale-95 pointer-events-none duration-150 delay-0'
+                }`}
+            >
+              <div className="flex items-center space-x-2 text-xs font-semibold text-gray-800 bg-white/50 px-3 py-1.5 rounded-full border border-white/50 shrink-0">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
@@ -84,7 +106,7 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
 
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold px-5 py-2.5 min-h-[44px] rounded-full transition-all shadow-md hover:shadow-lg water-ripple-effect relative overflow-hidden"
+                className="bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold px-5 py-2.5 min-h-[44px] rounded-full transition-all shadow-md hover:shadow-lg water-ripple-effect relative overflow-hidden shrink-0"
                 aria-label="Contact Us form"
               >
                 Contact Us
@@ -93,7 +115,10 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
 
             {/* Mobile 3-Lines Hamburger Button */}
             <button
-              className="md:hidden text-gray-800 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-2xl hover:bg-blue-50 transition-colors"
+              className={`lg:hidden text-gray-800 p-2 min-h-[44px] flex items-center justify-center rounded-2xl hover:bg-blue-50 transition-all duration-300 overflow-hidden ${isScrolled
+                ? 'min-w-[44px] opacity-100 pointer-events-auto'
+                : 'w-0 min-w-0 p-0 opacity-0 pointer-events-none'
+                }`}
               onClick={() => setIsMenuOpen(true)}
               aria-label="Open mobile navigation sidebar menu"
               aria-expanded={isMenuOpen}
@@ -112,17 +137,15 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
 
       {/* Backdrop Overlay */}
       <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] transition-opacity duration-300 md:hidden ${
-          isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] transition-opacity duration-300 md:hidden ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
         onClick={() => setIsMenuOpen(false)}
       />
 
       {/* Right Slide-In Sidebar Drawer Panel */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl z-[100] transform transition-transform duration-300 ease-in-out md:hidden flex flex-col ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl z-[100] transform transition-transform duration-300 ease-in-out md:hidden flex flex-col ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         {/* Sidebar Header */}
         <div className="p-5 border-b border-blue-800 flex items-center justify-between bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-900 text-white shadow-md">
@@ -161,11 +184,10 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className={`w-full text-left py-3.5 px-4 min-h-[50px] flex items-center justify-between rounded-2xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-blue-700 to-blue-800 text-white font-bold shadow-md shadow-blue-600/30'
-                      : 'bg-gray-50/80 hover:bg-blue-50 text-gray-800 font-semibold hover:text-blue-700'
-                  }`}
+                  className={`w-full text-left py-3.5 px-4 min-h-[50px] flex items-center justify-between rounded-2xl transition-all duration-200 ${isActive
+                    ? 'bg-gradient-to-r from-blue-700 to-blue-800 text-white font-bold shadow-md shadow-blue-600/30'
+                    : 'bg-gray-50/80 hover:bg-blue-50 text-gray-800 font-semibold hover:text-blue-700'
+                    }`}
                   aria-label={`Navigate to ${link.label} section`}
                 >
                   <div className="flex items-center space-x-3.5">
@@ -209,7 +231,7 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
           </a>
 
           <a
-            href="https://wa.me/919825126833"
+            href="https://wa.me/919106604895"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center space-x-2 border border-emerald-200/80 transition-colors"

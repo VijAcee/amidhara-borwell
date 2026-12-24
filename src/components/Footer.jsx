@@ -15,6 +15,16 @@ const Footer = ({ onNavigate }) => {
 
   return (
     <footer className="bg-gray-900 text-white py-12 relative overflow-hidden water-surface">
+      {/* Large Background Brand Watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-2 z-0 flex items-center justify-center overflow-hidden"
+      >
+        <span className="text-[8.6vw] font-black uppercase tracking-tighter leading-none text-white/[0.04] whitespace-nowrap">
+          AMIDHARA BOREWELL
+        </span>
+      </div>
+
       {/* Water Bubbles */}
       <div className="hidden md:block water-bubbles">
         <div className="water-bubble"></div>

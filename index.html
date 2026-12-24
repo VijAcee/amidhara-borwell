@@ -13,9 +13,10 @@
         document.documentElement.style.colorScheme = 'light';
       })();
     </script>
+    <link rel="preload" as="image" href="/images/hero-poster.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
     
     <!-- Primary Meta Tags -->
     <title>Borewell Drilling &amp; Pump Installation in Vadodara | Amidhara Borewell</title>
@@ -34,7 +35,49 @@
     <meta name="google-site-verification" content="GSC_VERIFICATION_CODE_HERE" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.amidharaborewell.com/" />
+    <link rel="canonical" href="https://amidhara-borewell.vercel.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Amidhara Borewell",
+        "url": "https://amidhara-borewell.vercel.app/",
+        "telephone": "+91-91066-04895",
+        "email": "infoamidharaborewell@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sahajanand Krupa Society, F/120, Tarsali",
+          "addressLocality": "Vadodara",
+          "addressRegion": "GJ",
+          "postalCode": "390009",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          "Vadodara", "Tarsali", "Waghodia Road", "Gotri", "Alkapuri",
+          "Makarpura GIDC", "Manjalpur", "Savli", "Padra", "Por"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Product", "name": "0.5 HP Submersible Pump" },
+            "price": "5500",
+            "priceCurrency": "INR"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Product", "name": "1 HP Submersible Pump" },
+            "price": "6500",
+            "priceCurrency": "INR"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Product", "name": "1.5 HP Submersible Pump" },
+            "price": "9000",
+            "priceCurrency": "INR"
+          }
+        ]
+      }
+    </script>
 
     <!-- Open Graph / Facebook / WhatsApp Meta Tags -->
     <meta property="og:type" content="website" />

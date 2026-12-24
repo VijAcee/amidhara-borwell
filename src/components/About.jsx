@@ -1,149 +1,271 @@
-import React from 'react'
-import WaterEffects from './WaterEffects'
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { FaCompass, FaShieldAlt, FaRupeeSign, FaTruckMonster } from 'react-icons/fa'
+
+const CHECKLIST_ITEMS = [
+  'Experienced and certified professionals',
+  'Modern equipment and technology',
+  'Transparent pricing with no hidden costs',
+  '24/7 customer support and emergency services',
+  '100% customer satisfaction guarantee',
+]
+
+const WHY_CARDS = [
+  {
+    icon: FaCompass,
+    title: 'Accurate Water Survey',
+    desc: 'Geophysical resistivity checks to pinpoint the strongest underground water source before drilling.',
+  },
+  {
+    icon: FaShieldAlt,
+    title: 'Quality Casing & Pipes',
+    desc: 'Heavy-duty ISI-grade PVC & HDPE casing pipes that protect your borewell for decades.',
+  },
+  {
+    icon: FaRupeeSign,
+    title: 'Transparent Per-Foot Pricing',
+    desc: 'Clear upfront estimates with zero hidden charges for residential, farm, and industrial sites.',
+  },
+  {
+    icon: FaTruckMonster,
+    title: 'Fast Modern Drilling Rigs',
+    desc: 'High-capacity tractor-mounted DTH and rotary rigs that complete most bores in 3–7 days.',
+  },
+]
+
+const FLEET_ITEMS = [
+  {
+    img: '/service1.jpeg',
+    title: 'Tractor-Mounted Hydraulic Rig',
+    caption: 'Compact, high-torque rig ideal for residential plots and narrow city lanes.',
+  },
+  {
+    img: '/service2.png',
+    title: 'Heavy-Duty Rotary & DTH Rig',
+    caption: 'Deep-rock drilling power built for agricultural farms and industrial estates.',
+  },
+  {
+    img: '/gallery1.jpg',
+    title: 'Support & Flushing Unit',
+    caption: 'High-pressure air compressor unit for bore cleaning, flushing, and yield testing.',
+  },
+]
+
+const VADODARA_AREAS = [
+  'Tarsali',
+  'Waghodia Road',
+  'Gotri',
+  'Alkapuri',
+  'Makarpura GIDC',
+  'Manjalpur',
+  'Savli',
+  'Padra',
+  'Por',
+]
 
 const About = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  const goToContact = () => {
+    navigate('/contact')
+    window.scrollTo(0, 0)
+  }
+
   return (
-    <section id="about" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 relative overflow-hidden water-wave-bg water-surface">
-      <WaterEffects variant="waves" />
-      <div className="hidden md:block water-bubbles">
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-      </div>
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="about" className="bg-white">
+      {/* 1. Top Hero Banner (Deep Royal-Blue Band) */}
+      <div className="bg-[#0B2D6B] text-white pt-32 pb-14 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
-              Expert Borewell Contractors With 18+ Years Experience
-            </h2>
-            <p className="text-xl text-blue-600 font-semibold max-w-3xl mx-auto">
-              Trusted Borewell Contractor in Vadodara, Gujarat for Reliable Water Solutions
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-6">Why Choose Amidhara Borewell?</h3>
-              <p className="text-gray-700 mb-6 leading-relaxed">
-                With years of experience in the industry, Amidhara Borewell has established itself as a 
-                leading provider of borewell services. We combine technical expertise with a commitment 
-                to quality and customer satisfaction.
-              </p>
-              <p className="text-gray-700 mb-6 leading-relaxed">
-                Our team of skilled professionals uses state-of-the-art equipment and follows industry 
-                best practices to deliver reliable and efficient water solutions for both residential 
-                and commercial clients.
-              </p>
-              
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="ml-3 text-gray-700 font-medium">Experienced and certified professionals</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="ml-3 text-gray-700 font-medium">Modern equipment and technology</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="ml-3 text-gray-700 font-medium">Transparent pricing with no hidden costs</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="ml-3 text-gray-700 font-medium">24/7 customer support and emergency services</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="ml-3 text-gray-700 font-medium">100% customer satisfaction guarantee</p>
-                </div>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
+            About Amidhara Borewell
+          </h1>
+          <p className="text-white/80 max-w-2xl mt-3 text-base sm:text-lg">
+            Reliable groundwater surveys, precision borewell drilling, and submersible pump solutions across Vadodara and Gujarat.
+          </p>
+        </div>
+      </div>
+
+      {/* 2. Overlapping Two-Photo Story Section (Clean White Band) */}
+      <div className="max-w-6xl mx-auto py-20 px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Side: Overlapping Two-Photo Collage */}
+        <div className="lg:col-span-6">
+          <img
+            src="/images/faq-poster.webp"
+            alt="Tractor-Mounted Hydraulic Rig"
+            loading="eager"
+            fetchPriority="high"
+            className="rounded-2xl shadow-md object-cover aspect-[3/4] w-[58%]"
+          />
+          <img
+            src="/gallery1.jpg"
+            alt="Amidhara Borewell Yellow Drilling Rig"
+            loading="lazy"
+            className="border-4 border-white rounded-2xl shadow-xl object-cover aspect-[3/4] w-[58%] ml-auto -mt-36 sm:-mt-44 relative z-10"
+          />
+        </div>
+
+        {/* Right Side: Story & Checklist */}
+        <div className="lg:col-span-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#0B2D6B] leading-tight">
+            Expert Borewell Contractors With 18+ Years Experience
+          </h2>
+
+          <p className="text-slate-600 mt-5 leading-relaxed">
+            With years of experience in the industry, Amidhara Borewell has established itself as a leading provider of borewell services. We combine technical expertise with a commitment to quality and customer satisfaction.
+          </p>
+          <p className="text-slate-600 mt-4 leading-relaxed">
+            Our team of skilled professionals uses state-of-the-art equipment and follows industry best practices to deliver reliable and efficient water solutions for both residential and commercial clients.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+            {CHECKLIST_ITEMS.map((item) => (
+              <div key={item} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+                  ✓
+                </span>
+                <span className="text-sm font-medium text-slate-700">{item}</span>
               </div>
-            </div>
-            
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-slate-200/50 water-shimmer border border-blue-100/90 relative z-10">
-              <div className="grid grid-cols-2 gap-6 text-center">
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 border border-blue-100/70 shadow-sm">
-                  <div className="text-4xl md:text-5xl font-extrabold text-blue-700 mb-1 tracking-tight">1300+</div>
-                  <div className="text-slate-700 font-bold text-sm">Projects Completed</div>
-                </div>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 border border-blue-100/70 shadow-sm">
-                  <div className="text-4xl md:text-5xl font-extrabold text-blue-700 mb-1 tracking-tight">18+</div>
-                  <div className="text-slate-700 font-bold text-sm">Years of Experience</div>
-                </div>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 border border-blue-100/70 shadow-sm">
-                  <div className="text-4xl md:text-5xl font-extrabold text-blue-700 mb-1 tracking-tight">98%</div>
-                  <div className="text-slate-700 font-bold text-sm">Customer Satisfaction</div>
-                </div>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 border border-blue-100/70 shadow-sm">
-                  <div className="text-4xl md:text-5xl font-extrabold text-blue-700 mb-1 tracking-tight">24/7</div>
-                  <div className="text-slate-700 font-bold text-sm">Support Available</div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
 
-          <div className="text-center text-gray-600 max-w-3xl mx-auto pt-6 border-t border-gray-200">
-            <p className="text-base">
-              Learn more about our{' '}
-              <button 
-                onClick={() => {
-                  const el = document.getElementById('services');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-blue-800 font-semibold underline hover:text-blue-950"
-                aria-label="Navigate to Services section"
-              >
-                Services
-              </button>
-              {' '}or view completed borewell projects in our{' '}
-              <button 
-                onClick={() => {
-                  const el = document.getElementById('gallery');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-blue-800 font-semibold underline hover:text-blue-950"
-                aria-label="Navigate to Gallery section"
-              >
-                Gallery
-              </button>
-              . For pricing and consultation,{' '}
-              <button 
-                onClick={() => {
-                  const el = document.getElementById('contact');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="text-blue-800 font-semibold underline hover:text-blue-950"
-                aria-label="Navigate to Contact section"
-              >
-                Contact Us Today
-              </button>.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B2D6B] text-xs font-extrabold text-white">
+                AB
+              </span>
+              <span className="text-sm font-bold text-slate-900">Amidhara Borewell</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={goToContact}
+              className="bg-[#0B2D6B] hover:bg-blue-800 text-white rounded-lg px-6 py-2.5 text-sm font-medium transition"
+            >
+              Contact Us →
+            </button>
           </div>
         </div>
+      </div>
+
+      {/* 3. Clean 4-Column Stats Row (Borderless Minimalist Strip) */}
+      <div className="max-w-6xl mx-auto pb-16 px-6 border-b border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {[
+          { value: '1,500+', label: 'Happy Customers' },
+          { value: '100%', label: 'Water Success Rate' },
+          { value: '4.9★', label: 'Google Rating' },
+          { value: '24/7', label: 'Emergency Support' },
+        ].map((stat) => (
+          <div key={stat.label}>
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0B2D6B]">{stat.value}</div>
+            <div className="text-sm text-slate-600 mt-1 font-medium">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* 4. "Why Choose Amidhara Borewell" Band (Soft Ice-Blue Background) */}
+      <div className="bg-[#F0F6FF] py-20 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-4">
+            <h3 className="text-3xl font-bold text-[#0B2D6B]">
+              Why Choose Amidhara Borewell
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base mt-3 mb-6 leading-relaxed">
+              Accurate groundwater surveys, ISI-grade casing, and honest per-foot pricing across Vadodara.
+            </p>
+            <button
+              type="button"
+              onClick={goToContact}
+              className="bg-[#0B2D6B] hover:bg-blue-800 text-white rounded-lg px-6 py-3 text-sm font-semibold transition shadow-sm"
+            >
+              Get Free Quote
+            </button>
+          </div>
+
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {WHY_CARDS.map((card, idx) => {
+              const Icon = card.icon
+              return (
+                <div
+                  key={card.title}
+                  className={`rounded-2xl p-6 transition-all ${idx === 0
+                    ? 'bg-white shadow-sm border border-blue-100'
+                    : 'bg-white/70 hover:bg-white hover:shadow-sm border border-transparent hover:border-blue-100'
+                    }`}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#F0F6FF] text-[#1D4ED8] flex items-center justify-center mb-3">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 mb-1.5">{card.title}</h4>
+                  <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Subtle Link Strip */}
+        <div className="max-w-4xl mx-auto mt-12 bg-blue-50/70 border border-blue-100 rounded-2xl py-4 px-6 text-center text-sm text-slate-700">
+          Explore our{' '}
+          <button
+            type="button"
+            onClick={() => navigate('/#services')}
+            className="text-[#1D4ED8] font-semibold underline hover:text-[#0B2D6B]"
+          >
+            Services
+          </button>
+          , view our{' '}
+          <button
+            type="button"
+            onClick={() => navigate('/#gallery')}
+            className="text-[#1D4ED8] font-semibold underline hover:text-[#0B2D6B]"
+          >
+            Gallery
+          </button>
+          , or{' '}
+          <button
+            type="button"
+            onClick={goToContact}
+            className="text-[#1D4ED8] font-semibold underline hover:text-[#0B2D6B]"
+          >
+            Contact Us Today
+          </button>
+          .
+        </div>
+      </div>
+
+      {/* 5. "Our Machinery Fleet" 3-Column Showcase (White Band) */}
+      <div className="max-w-6xl mx-auto py-20 px-6">
+        <h3 className="text-3xl font-bold text-[#0B2D6B] text-center mb-10">
+          Our Machinery Fleet
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {FLEET_ITEMS.map((item) => (
+            <div key={item.title} className="group flex flex-col">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-t-2xl bg-slate-100">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="bg-white p-5 rounded-b-2xl shadow-sm border border-slate-100 text-center flex-1">
+                <h4 className="text-base font-bold text-slate-900">{item.title}</h4>
+                <p className="text-sm text-slate-600 mt-1">{item.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 6. Bottom CTA */}
+
       </div>
     </section>
   )
 }
 
 export default About
-

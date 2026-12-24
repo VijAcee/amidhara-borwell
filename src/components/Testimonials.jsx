@@ -1,9 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { FaStar, FaStarHalfAlt, FaMapMarkerAlt, FaCheckCircle } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import WaterEffects from "./WaterEffects";
 
 const testimonialsData = [
   {
@@ -80,166 +78,169 @@ const testimonialsData = [
   }
 ];
 
+function renderStars(rating) {
+  const full = Math.floor(rating);
+  const hasHalf = rating % 1 !== 0;
+  return (
+    <div className="flex items-center gap-1 text-amber-400">
+      {Array.from({ length: full }).map((_, i) => (
+        <FaStar key={`f-${i}`} className="h-4 w-4" />
+      ))}
+      {hasHalf && <FaStarHalfAlt className="h-4 w-4" />}
+    </div>
+  );
+}
+
+function DiagonalReviewCard({ item, index, total, progress, isMobile }) {
+  const step = 1 / total;
+  const center = index * step + step * 0.5;
+  const start = Math.max(0, center - step * 0.95);
+  const end = Math.min(1, center + step * 0.95);
+
+  const xRange = isMobile ? ["-90vw", "0vw", "90vw"] : ["-65vw", "0vw", "65vw"];
+  const yRange = isMobile ? ["28vh", "0vh", "-28vh"] : ["45vh", "0vh", "-45vh"];
+
+  const x = useTransform(progress, [start, center, end], xRange);
+  const y = useTransform(progress, [start, center, end], yRange);
+  const rotate = useTransform(progress, [start, center, end], [-3, 0, 3]);
+  const scale = useTransform(progress, [start, center, end], [0.92, 1, 0.92]);
+  const opacity = useTransform(
+    progress,
+    [start, start + 0.05, center, end - 0.05, end],
+    [0, 0.9, 1, 0.9, 0]
+  );
+
+  const isAlt = index % 2 === 1;
+
+  return (
+    <motion.article
+      style={{
+        x,
+        y,
+        rotate,
+        scale,
+        opacity,
+        backgroundColor: isAlt ? "#F0F6FF" : "#FFFFFF",
+      }}
+      className="absolute w-[90vw] max-w-[600px] rounded-3xl border border-slate-200/80 p-5 sm:p-9 shadow-xl"
+    >
+      {/* Top Row: Stars + Google Review Badge */}
+      <div className="flex items-center justify-between gap-3">
+        {renderStars(item.rating)}
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+          <FcGoogle className="h-4 w-4" />
+          <span>Google Review</span>
+        </div>
+      </div>
+
+      {/* Service Tag Pill */}
+      <div className="mt-3">
+        <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          {item.service}
+        </span>
+      </div>
+
+      {/* Quote */}
+      <p className="my-3.5 text-sm leading-relaxed text-slate-700 sm:my-5 sm:text-lg">
+        &ldquo;{item.comment}&rdquo;
+      </p>
+
+      {/* Bottom Row: Avatar + Name + Location + Score */}
+      <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 pt-4">
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${item.bgGradient} text-sm font-bold text-white shadow-sm`}
+          >
+            {item.initials}
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5 text-sm font-bold text-slate-900 sm:text-base">
+              <span>{item.name}</span>
+              <FaCheckCircle className="h-3.5 w-3.5 text-blue-600" />
+            </div>
+            <div className="flex items-center gap-1 text-xs text-slate-500">
+              <FaMapMarkerAlt className="h-3 w-3 text-blue-500" />
+              <span>{item.location}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1 text-sm font-extrabold text-amber-700">
+          {item.rating}★
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 const Testimonials = () => {
-  useEffect(() => {
-    AOS.init({ duration: 900, once: true, disable: 'mobile' });
+  const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, []);
 
-  const scrollToContact = () => {
-    const el = document.getElementById("contact");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-  const renderStars = (rating) => {
-    const fullStars = Math.floor(rating);
-    const hasHalf = rating % 1 !== 0;
-    const emptyStars = 5 - Math.ceil(rating);
-
-    return (
-      <div className="flex text-yellow-400 text-base space-x-1 items-center">
-        {[...Array(fullStars)].map((_, i) => (
-          <FaStar key={`full-${i}`} />
-        ))}
-        {hasHalf && <FaStarHalfAlt key="half" />}
-        {[...Array(emptyStars)].map((_, i) => (
-          <FaStar key={`empty-${i}`} className="text-slate-200" />
-        ))}
-      </div>
-    );
-  };
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    restDelta: 0.001,
+  });
 
   return (
     <section
       id="testimonials"
-      className="py-20 bg-gradient-to-br from-slate-50 via-blue-50/60 to-indigo-50/50 relative overflow-hidden water-wave-bg water-surface"
+      ref={containerRef}
+      style={{ height: `${testimonialsData.length * 65}vh` }}
+      className="relative bg-slate-50"
     >
-      <WaterEffects variant="waves" />
-
-      {/* Floating bubbles */}
-      <div className="hidden md:block water-bubbles">
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        
-        {/* Header */}
-        <div className="max-w-4xl mx-auto text-center mb-16" data-aos="fade-down">
-          <div className="inline-flex items-center space-x-2 bg-blue-100/90 border border-blue-200 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs md:text-sm font-bold text-blue-800 mb-4 shadow-sm">
-            <FcGoogle className="text-lg" />
+      <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden pt-20 pb-8 sm:pt-24">
+        {/* Pinned Header */}
+        <div className="relative z-20 mx-auto max-w-4xl px-4 text-center">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold text-blue-700 shadow-sm">
+            <FcGoogle className="h-4 w-4" />
             <span>Google Reviews &amp; Ratings</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-            What Our Clients Say About <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 bg-clip-text text-transparent">Amidhara Borewell</span>
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            What Our Clients Say About Amidhara Borewell
           </h2>
-          <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+
+          <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-600 sm:text-base">
             Real customer reviews for borewell drilling, pump installation, and water services across Vadodara.
           </p>
 
-          {/* Rating Summary Bar */}
-          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-6 bg-white/90 backdrop-blur-md px-6 py-4 rounded-2xl shadow-lg border border-slate-200/80">
-            <div className="flex items-center space-x-3">
-              <FcGoogle className="text-3xl" />
-              <div className="text-left">
-                <div className="flex items-center space-x-2">
-                  <span className="text-2xl font-extrabold text-slate-900">4.9</span>
-                  <div className="flex text-yellow-400 text-sm">
-                    <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
-                  </div>
-                </div>
-                <span className="text-xs text-slate-500 font-semibold">Google Verified Rating</span>
-              </div>
-            </div>
-            <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
-            <div className="text-left text-xs sm:text-sm">
-              <span className="font-bold text-slate-900 block">1,500+ Happy Customers</span>
-              <span className="text-slate-500">Vadodara, Gujarat</span>
-            </div>
-            <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
-            <div className="flex items-center space-x-1.5 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
-              <FaCheckCircle />
-              <span>100% Water Success Rate</span>
-            </div>
+          {/* Summary Bar */}
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm sm:gap-4 sm:text-sm">
+            <span className="font-bold text-blue-700">4.9 Google Verified Rating</span>
+            <span className="hidden text-slate-300 sm:inline">|</span>
+            <span>1,500+ Happy Customers Vadodara, Gujarat</span>
+            <span className="hidden text-slate-300 sm:inline">|</span>
+            <span className="font-bold text-emerald-700">100% Water Success Rate</span>
           </div>
         </div>
 
-        {/* Testimonial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
-          {testimonialsData.map((item, idx) => (
-            <div
+        {/* Diagonal Scroll-Driven Card Stage */}
+        <div className="relative flex w-full flex-1 items-center justify-center">
+          {testimonialsData.map((item, index) => (
+            <DiagonalReviewCard
               key={item.id}
-              data-aos="fade-up"
-              data-aos-delay={idx * 150}
-              className="bg-white rounded-2xl p-7 shadow-xl shadow-slate-200/60 border border-slate-200/80 hover:shadow-2xl hover:shadow-blue-600/15 hover:border-blue-300 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between relative group"
-            >
-              <div>
-                {/* Top Header: Rating & Google Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  {renderStars(item.rating)}
-                  <div className="flex items-center space-x-1.5 bg-slate-100 px-2.5 py-1 rounded-full text-xs font-semibold text-slate-600">
-                    <FcGoogle className="text-sm" />
-                    <span>Google Review</span>
-                  </div>
-                </div>
-
-                {/* Service Tag */}
-                <span className="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-lg border border-blue-100 mb-4">
-                  {item.service}
-                </span>
-
-                {/* Comment Text */}
-                <p className="text-slate-700 text-sm md:text-base leading-relaxed mb-6 font-medium">
-                  "{item.comment}"
-                </p>
-              </div>
-
-              {/* Author & Location Footer */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className={`w-11 h-11 rounded-full bg-gradient-to-br ${item.bgGradient} text-white font-extrabold flex items-center justify-center text-sm shadow-md`}>
-                    {item.initials}
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base leading-snug flex items-center gap-1.5">
-                      <span>{item.name}</span>
-                      <FaCheckCircle className="text-blue-600 text-xs" title="Verified Customer" />
-                    </h3>
-                    <p className="text-slate-500 text-xs flex items-center gap-1">
-                      <FaMapMarkerAlt className="text-rose-500 text-[10px]" />
-                      <span>{item.location}</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="text-xs font-bold text-amber-600 block">{item.rating} ★</span>
-                </div>
-              </div>
-            </div>
+              item={item}
+              index={index}
+              total={testimonialsData.length}
+              progress={smoothProgress}
+              isMobile={isMobile}
+            />
           ))}
         </div>
-
-        {/* Bottom Call to Action */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl p-8 md:p-10 shadow-xl border border-blue-100 max-w-4xl mx-auto text-center">
-          <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">
-            Want Reliable Borewell &amp; Water Pump Services in Vadodara?
-          </h3>
-          <p className="text-slate-600 text-base mb-6 max-w-xl mx-auto">
-            Join Henish, Meetrajsinh, Harshit, Drashti, Mayur, Komil, and 1,500+ satisfied clients. Contact our experts today for a free site inspection and instant quote.
-          </p>
-          <button
-            onClick={scrollToContact}
-            className="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 text-white font-bold px-8 py-4 rounded-2xl text-lg shadow-lg shadow-blue-700/25 transition-all hover:scale-105 min-h-[50px]"
-            aria-label="Get Free Quote button"
-          >
-            Get Free Quote Now →
-          </button>
-        </div>
-
       </div>
     </section>
   );

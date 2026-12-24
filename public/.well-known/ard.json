@@ -1,0 +1,44 @@
+{
+  "specVersion": "1.0",
+  "name": "Amidhara Borewell",
+  "description": "Borewell drilling, geophysical water point survey, casing, and submersible pump installation in Vadodara, Gujarat.",
+  "url": "https://amidhara-borewell.vercel.app",
+  "entries": [
+    {
+      "identifier": "https://amidhara-borewell.vercel.app/",
+      "type": "text/html",
+      "displayName": "Amidhara Borewell — Home",
+      "representativeQueries": [
+        "borewell drilling in Vadodara",
+        "submersible pump installation Vadodara"
+      ]
+    },
+    {
+      "identifier": "https://amidhara-borewell.vercel.app/about",
+      "type": "text/html",
+      "displayName": "About Amidhara Borewell",
+      "representativeQueries": [
+        "trusted borewell contractor Vadodara",
+        "borewell drilling company Gujarat"
+      ]
+    },
+    {
+      "identifier": "https://amidhara-borewell.vercel.app/faq",
+      "type": "text/html",
+      "displayName": "Borewell FAQ — Amidhara Borewell",
+      "representativeQueries": [
+        "borewell drilling cost in Vadodara",
+        "how deep can borewell be drilled"
+      ]
+    },
+    {
+      "identifier": "https://amidhara-borewell.vercel.app/contact",
+      "type": "text/html",
+      "displayName": "Contact Amidhara Borewell",
+      "representativeQueries": [
+        "Amidhara Borewell phone number",
+        "book borewell site survey Vadodara"
+      ]
+    }
+  ]
+}

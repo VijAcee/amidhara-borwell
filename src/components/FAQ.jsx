@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaChevronDown } from "react-icons/fa";
 import WaterEffects from "./WaterEffects";
 
 const faqsData = [
@@ -49,91 +51,175 @@ const faqsData = [
   },
 ];
 
-const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+const FAQ_HERO_VIDEOS = [
+  "/videos/faq-hero-1.mp4",
+  "/videos/faq-hero-2.mp4",
+  "/videos/faq-hero-3.mp4",
+];
 
-  const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+const FAQ = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [videoIndex, setVideoIndex] = useState(0);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const selectedFaq = activeIndex !== null ? faqsData[activeIndex] : faqsData[0];
 
   return (
     <section
       id="faq"
-      className="py-20 bg-gradient-to-br from-blue-50 to-blue-100 relative overflow-hidden water-wave-bg water-surface"
+      className="pb-20 bg-gradient-to-br from-blue-50 to-blue-100 relative overflow-hidden"
     >
-      {/* Water Effects */}
-      <WaterEffects variant="waves" />
-
-      {/* Bubbles */}
-      <div className="hidden md:block water-bubbles">
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-        <div className="water-bubble"></div>
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10 faq-page">
-        
-        {/* Header */}
-        <div className="faq-header text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      {/* 1. Full-Width Looping Video Hero */}
+      <div className="relative w-full h-[65vh] min-h-[440px] max-h-[620px] flex items-center justify-center overflow-hidden bg-slate-950 mb-14">
+        <video
+          key={FAQ_HERO_VIDEOS[videoIndex]}
+          src={FAQ_HERO_VIDEOS[videoIndex]}
+          autoPlay
+          muted
+          playsInline
+          preload="none"
+          poster="/images/faq-poster.webp"
+          onEnded={() => setVideoIndex((prev) => (prev + 1) % FAQ_HERO_VIDEOS.length)}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-slate-950/55"
+        />
+        <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 drop-shadow-md">
             Borewell FAQ – Common Questions Answered
-          </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          </h1>
+          <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto drop-shadow">
             Helpful answers related to borewell drilling, maintenance, pumps, and water solutions in Vadodara.
           </p>
         </div>
+      </div>
 
-        {/* FAQ List */}
-        <div className="faq-container max-w-4xl mx-auto space-y-4">
-          {faqsData.map((faq, index) => (
-            <div
-              key={index}
-              className={`faq-card bg-white rounded-xl shadow-md p-5 border border-blue-100 transition-all ${
-                openIndex === index ? "open" : ""
-              }`}
-            >
-              <button
-                type="button"
-                className="faq-question w-full text-left cursor-pointer flex justify-between items-center bg-transparent border-0 p-0 focus:outline-none min-h-[44px]"
-                onClick={() => toggleFAQ(index)}
-                aria-expanded={openIndex === index}
-                aria-label={`Toggle answer for: ${faq.question}`}
-              >
-                <h3 className="text-lg md:text-xl font-bold text-gray-900 m-0">{faq.question}</h3>
-                <span className="text-2xl font-bold text-blue-600 ml-4 flex-shrink-0">
-                  {openIndex === index ? "−" : "+"}
-                </span>
-              </button>
+      <div className="container mx-auto px-4 relative z-10">
 
-              {/* Answer – shown only when open */}
-              {openIndex === index && (
-                <div className="faq-answer mt-4 pt-3 border-t border-gray-100 text-gray-700 leading-relaxed text-base">
-                  <p>{faq.answer}</p>
-                </div>
-              )}
+        {/* Desktop Layout: Equal 50/50 Split-Panel Card */}
+        <div className="hidden lg:grid max-w-5xl mx-auto rounded-[28px] p-6 bg-[#EAF1FF] border border-blue-100 shadow-lg lg:grid-cols-2 gap-6">
+          {/* Left Panel: Scrollable Questions List */}
+          <div className="bg-[#0B2D6B] text-white rounded-[22px] p-6 flex flex-col max-h-[520px]">
+            <h3 className="text-xl font-semibold mb-4">Questions</h3>
+            <div className="faq-thin-scrollbar overflow-y-auto pr-2 space-y-2">
+              {faqsData.map((faq, index) => {
+                const isActive = (activeIndex ?? 0) === index;
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    className={`w-full rounded-xl p-4 text-left text-sm transition-all ${
+                      isActive
+                        ? "bg-white/15 border border-white/25 text-white font-medium shadow-sm"
+                        : "text-white/80 hover:text-white hover:bg-white/10 border border-transparent"
+                    }`}
+                  >
+                    {faq.question}
+                  </button>
+                );
+              })}
             </div>
-          ))}
+          </div>
+
+          {/* Right Panel: Chat-Style Answer Display */}
+          <div className="flex flex-col pt-6">
+            <h3 className="text-xl font-semibold text-slate-900">Answer</h3>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex ?? 0}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="flex flex-col gap-3 mt-4"
+              >
+                {/* User's Selected Question (Right-Aligned) */}
+                <p className="self-end text-right max-w-[80%] text-sm sm:text-base text-slate-600 font-medium">
+                  {selectedFaq.question}
+                </p>
+
+                {/* Amidhara Answer Bubble (Left-Aligned, Compact) */}
+                <div className="self-start w-fit max-w-[88%] bg-white text-slate-800 rounded-2xl rounded-bl-sm px-6 py-4 shadow-sm border border-blue-100/80 leading-relaxed text-[15px]">
+                  {selectedFaq.answer}
+                </div>
+
+                {/* Brand Avatar Icon Below Bubble */}
+                <div className="self-start w-8 h-8 rounded-full bg-[#0B2D6B] text-white text-xs font-bold flex items-center justify-center shadow-sm mt-1">
+                  AB
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* Contact Section */}
-        <div className="faq-contact mt-16 text-center bg-white p-8 md:p-10 rounded-2xl shadow-lg max-w-3xl mx-auto border border-blue-100">
-          <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Still Have Questions? We’re Here to Help!
-          </h3>
-          <p className="text-gray-600 mb-6 max-w-xl mx-auto text-base">
-            Speak to our experts today for accurate guidance and project assessment.
-          </p>
-          <button
-            className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg min-h-[48px]"
-            onClick={() => (window.location.href = 'tel:+919106604895')}
-            aria-label="Call Amidhara Borewell at +91 91066 04895"
-          >
-            Call Now – +91 91066 04895
-          </button>
+        {/* Mobile & Tablet Layout: Deep Royal-Blue Expandable Accordion */}
+        <div className="block lg:hidden max-w-2xl mx-auto bg-[#0B2D6B] text-white rounded-[22px] p-4 sm:p-5 shadow-lg space-y-1">
+          {faqsData.map((faq, index) => {
+            const isOpen = activeIndex === index;
+            return (
+              <div
+                key={index}
+                className={`rounded-xl transition-colors ${
+                  isOpen ? "bg-white/10 p-4 my-1" : ""
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  className={`w-full flex items-center justify-between gap-4 text-left text-[15px] font-medium text-white rounded-xl transition-colors ${
+                    isOpen ? "py-1" : "py-4 px-3 hover:bg-white/5"
+                  }`}
+                >
+                  <span>{faq.question}</span>
+                  <FaChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 text-white/80 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: "easeOut" }}
+                      className="overflow-hidden"
+                    >
+                      <p className="text-sm text-white/85 leading-relaxed mt-3">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
+      <style>{`
+        .faq-thin-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+        .faq-thin-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .faq-thin-scrollbar::-webkit-scrollbar-thumb {
+          background-color: rgba(255, 255, 255, 0.25);
+          border-radius: 9999px;
+        }
+        .faq-thin-scrollbar::-webkit-scrollbar-thumb:hover {
+          background-color: rgba(255, 255, 255, 0.4);
+        }
+      `}</style>
     </section>
   );
 };

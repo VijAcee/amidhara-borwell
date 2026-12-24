@@ -1,0 +1,9 @@
+# Amidhara Borewell
+
+> Trusted borewell drilling, geophysical water point survey, casing, and submersible pump installation in Vadodara, Gujarat.
+
+## Pages
+- [Home](https://amidhara-borewell.vercel.app/): Services, Work In Action portfolio, Submersible Pumps, Testimonials
+- [About](https://amidhara-borewell.vercel.app/about): Company experience, machinery fleet, and 1,500+ projects
+- [FAQ](https://amidhara-borewell.vercel.app/faq): Common borewell drilling & pump questions
+- [Contact](https://amidhara-borewell.vercel.app/contact): Phone (+91 91066 04895), WhatsApp, email, and Vadodara office map

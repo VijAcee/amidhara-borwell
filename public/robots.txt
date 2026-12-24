@@ -1,14 +1,13 @@
-# Robots.txt for Amidhara Borewell - https://www.amidharaborewell.com/
-
 User-agent: *
 Allow: /
-Allow: /images/
-Allow: /videos/
 
-# Disallow private build directories and administrative paths
-Disallow: /dist/
-Disallow: /node_modules/
-Disallow: /*.json$
+User-agent: GPTBot
+Allow: /
 
-# Sitemap declaration
-Sitemap: https://www.amidharaborewell.com/sitemap.xml
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://amidhara-borewell.vercel.app/sitemap.xml

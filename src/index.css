@@ -1325,3 +1325,8 @@ canvas {
 .text-5xl{
     color: #fca049;
 }
+
+.water-bubbles,
+.water-bubble {
+  display: none !important;
+}

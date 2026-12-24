@@ -1,127 +1,192 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState, lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import About from './components/About'
 import Footer from './components/Footer'
-import Gallery from './components/Gallery'
-import SplashScreen from './components/SplashScreen'
-import Logo3DSidebar from './components/Logo3DSidebar'
-import FAQ from './components/FAQ'
-import Product from './components/Product'
-import Testimonials from './components/Testimonials'
-import ContactUs from './components/ContactUs'
 import WhatsappButton from './components/WhatsappButton'
 
-function App() {
-  // Check if user has already seen splash screen in this session OR if they opened/refreshed a specific section URL
+const BorewellScrollStory = lazy(() => import('./components/BorewellScrollStory'))
+const Services = lazy(() => import('./components/Services'))
+const About = lazy(() => import('./components/About'))
+const Gallery = lazy(() => import('./components/Gallery'))
+const StoryModeWrapper = lazy(() => import('./components/StoryModeWrapper'))
+const FAQ = lazy(() => import('./components/FAQ'))
+const Product = lazy(() => import('./components/Product'))
+const Testimonials = lazy(() => import('./components/Testimonials'))
+const ContactUs = lazy(() => import('./components/ContactUs'))
+const SplashScreen = lazy(() => import('./components/SplashScreen'))
+
+function HomePage() {
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '')
+      setTimeout(() => {
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 80)
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [hash])
+
+  return (
+    <>
+      <BorewellScrollStory />
+      <StoryModeWrapper
+        servicesSection={<Services />}
+        gallerySection={<Gallery />}
+        aboutSection={null}
+        productSection={<Product />}
+      />
+      <Testimonials />
+      <ContactUs />
+    </>
+  )
+}
+
+function AppShell() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [showSplash, setShowSplash] = useState(() => {
     if (typeof window !== 'undefined') {
-      const hasSeen = sessionStorage.getItem('hasSeenSplash') === 'true'
-      const hasHash = window.location.hash.length > 1
-      if (hasSeen || hasHash) {
-        return false
-      }
+      if (navigator.webdriver || window.location.hash || window.location.pathname !== '/') return false
+      return sessionStorage.getItem('amidhara_splash_seen') !== 'true'
     }
-    return true
+    return false
   })
 
-  const [currentPage, setCurrentPage] = useState('home')
-
-  const handleSplashComplete = () => {
-    setShowSplash(false)
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('hasSeenSplash', 'true')
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    const metaMap = {
+      '/': {
+        title: 'Borewell Drilling Services in Vadodara | Amidhara Borewell',
+        description:
+          'Amidhara Borewell provides groundwater surveys, residential, farm & industrial borewell drilling, submersible pumps, and casing pipes in Vadodara, Gujarat.',
+      },
+      '/about': {
+        title: 'About Amidhara Borewell | 18+ Years Drilling Experts in Vadodara',
+        description:
+          '18+ years of borewell drilling experience in Vadodara across Tarsali, Waghodia Road, Gotri, Alkapuri, Makarpura GIDC, Manjalpur, Savli, Padra, and Por.',
+      },
+      '/faq': {
+        title: 'Borewell FAQ – Drilling Cost, Depth & Pump Guide | Amidhara Borewell',
+        description:
+          'Answers to common borewell drilling, depth, cost, water testing, and submersible pump questions in Vadodara.',
+      },
+      '/contact': {
+        title: 'Contact Amidhara Borewell | Free Site Inspection in Vadodara',
+        description:
+          'Call +91 91066 04895 or WhatsApp Amidhara Borewell in Tarsali, Vadodara for a free site inspection and estimate.',
+      },
+    }
+    const meta = metaMap[location.pathname] || metaMap['/']
+    document.title = meta.title
+    const descEl = document.querySelector('meta[name="description"]')
+    if (descEl) descEl.setAttribute('content', meta.description)
+    const canonEl = document.querySelector('link[rel="canonical"]')
+    if (canonEl) {
+      canonEl.setAttribute('href', `https://amidhara-borewell.vercel.app${location.pathname}`)
+    }
+
+    document.body.style.overflow = ''
+    if (!location.hash) {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname, location.hash])
 
   const handleNavigation = (page) => {
-    setCurrentPage(page)
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `#${page}`)
+    if (page === 'about') {
+      navigate('/about')
+      window.scrollTo(0, 0)
+      return
     }
-    const element = document.getElementById(page)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+    if (page === 'product' || page === 'products') {
+      navigate('/#product')
+      return
     }
+    if (page === 'contact') {
+      navigate('/contact')
+      window.scrollTo(0, 0)
+      return
+    }
+    if (page === 'faq') {
+      navigate('/faq')
+      window.scrollTo(0, 0)
+      return
+    }
+    if (page === 'home') {
+      navigate('/')
+      window.scrollTo(0, 0)
+      return
+    }
+    navigate(`/#${page}`)
   }
 
-  // Restore scroll position to exact section on page reload/refresh
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash.replace('#', '')
-      if (hash) {
-        setCurrentPage(hash)
-        const el = document.getElementById(hash)
-        if (el) {
-          setTimeout(() => {
-            el.scrollIntoView({ behavior: 'smooth' })
-          }, 150)
-        }
-      }
-    }
-  }, [showSplash])
-
-  // Automatically update active nav link and URL hash as user scrolls
-  useEffect(() => {
-    if (showSplash) return
-
-    const sections = ['home', 'services', 'gallery', 'about', 'product', 'testimonials', 'faq', 'contact']
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 250
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId)
-        if (el) {
-          const top = el.offsetTop
-          const height = el.offsetHeight
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            if (currentPage !== sectionId) {
-              setCurrentPage(sectionId)
-              window.history.replaceState(null, '', `#${sectionId}`)
-            }
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [showSplash, currentPage])
-
-  // Lock body scroll while splash screen is active
-  useEffect(() => {
-    if (showSplash) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [showSplash])
+  const currentPage =
+    location.pathname === '/about'
+      ? 'about'
+      : location.pathname === '/contact'
+        ? 'contact'
+        : location.pathname === '/faq'
+          ? 'faq'
+          : 'home'
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
-      {/* Splash Screen Overlay */}
-      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
-
-      {/* Pre-rendered Main Website Content */}
-      <Logo3DSidebar />
+      {showSplash && (
+        <Suspense fallback={null}>
+          <SplashScreen onComplete={() => setShowSplash(false)} />
+        </Suspense>
+      )}
       <Header onNavigate={handleNavigation} currentPage={currentPage} />
       <main id="main-content">
-        <Hero />
-        <Services />
-        <Gallery />
-        <About />
-        <Product />
-        <Testimonials />
-        <FAQ />
-        <ContactUs />
+        <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/about"
+              element={
+                <div className="pt-20">
+                  <About />
+                </div>
+              }
+            />
+            <Route
+              path="/contact"
+              element={
+                <div className="pt-20">
+                  <ContactUs />
+                </div>
+              }
+            />
+            <Route
+              path="/faq"
+              element={
+                <div className="pt-20">
+                  <FAQ />
+                </div>
+              }
+            />
+          </Routes>
+        </Suspense>
       </main>
       <WhatsappButton />
       <Footer onNavigate={handleNavigation} />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   )
 }
 

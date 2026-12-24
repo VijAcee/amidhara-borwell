@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import WaterEffects from "./WaterEffects";
@@ -97,7 +98,7 @@ useEffect(() => {
           <div className="info-grid">
             {/* Phone */}
             <a href="tel:+919106604895" className="info-box">
-              <div className="icon-circle">📞</div>
+              <div className="icon-circle"><FaPhoneAlt className="w-4 h-4 text-white" /></div>
               <div className="info-text">
                 <span className="label">Call Us 24/7</span>
                 <span className="value">+91 91066 04895</span>
@@ -106,7 +107,7 @@ useEffect(() => {
 
             {/* Email */}
             <a href="mailto:infoamidharaborewell@gmail.com" className="info-box">
-              <div className="icon-circle">✉️</div>
+              <div className="icon-circle"><FaEnvelope className="w-4 h-4 text-white" /></div>
               <div className="info-text">
                 <span className="label">Email Us</span>
                 <span className="value">infoamidharaborewell@gmail.com</span>
@@ -115,7 +116,7 @@ useEffect(() => {
 
             {/* Address */}
             <div className="info-box address-box">
-              <div className="icon-circle">📍</div>
+              <div className="icon-circle"><FaMapMarkerAlt className="w-4 h-4 text-white" /></div>
               <div className="info-text">
                 <span className="label">Visit HQ</span>
                 <span className="value">Sahajanand Krupa Society, F/120, Tarsali, Vadodara</span>
@@ -145,7 +146,7 @@ useEffect(() => {
             className="mt-3 w-full bg-gradient-to-r from-blue-700 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 shadow-md transition-all text-sm min-h-[44px]"
             aria-label="Open Amidhara Borewell location pin in Google Maps"
           >
-            <span className="text-base">📍</span>
+            <FaMapMarkerAlt className="w-4 h-4 text-white" />
             <span>Get Directions / Open Marker in Google Maps →</span>
           </a>
         </div>
