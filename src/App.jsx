@@ -19,15 +19,25 @@ function HomePage() {
   const { hash } = useLocation()
 
   useEffect(() => {
-    if (hash) {
-      const id = hash.replace('#', '')
-      setTimeout(() => {
-        const el = document.getElementById(id)
-        if (el) el.scrollIntoView({ behavior: 'smooth' })
-      }, 80)
-    } else {
+    if (!hash) {
       window.scrollTo(0, 0)
+      return
     }
+
+    const id = hash.replace('#', '')
+    let attempts = 0
+    const tryScroll = () => {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+      if (attempts < 25) {
+        attempts += 1
+        setTimeout(tryScroll, 60)
+      }
+    }
+    tryScroll()
   }, [hash])
 
   return (
