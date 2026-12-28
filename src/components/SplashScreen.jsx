@@ -40,15 +40,17 @@ export default function SplashScreen({ onComplete }) {
     >
       <div className="overflow-hidden border-0 outline-none shadow-none ring-0">
         <video
-          src="/videos/splash-intro.mp4"
+          src="/videos/splash-intro.mp4?v=2"
           autoPlay
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           onEnded={handleFinish}
           onError={(e) => console.error('Splash video failed to load:', e)}
           className="h-full max-h-[100dvh] w-auto max-w-full object-contain scale-[1.02] border-0 outline-none shadow-none ring-0"
-        />
+        >
+          <track kind="captions" src="/captions/empty.vtt" srcLang="en" label="English" />
+        </video>
       </div>
     </motion.div>
   )

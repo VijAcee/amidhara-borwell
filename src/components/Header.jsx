@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { FaHome, FaTools, FaImages, FaInfoCircle, FaBox, FaQuestionCircle, FaPhoneAlt, FaTimes, FaStar } from 'react-icons/fa'
 
-const Header = ({ onNavigate, currentPage = 'home' }) => {
+const Header = ({ onNavigate, onLogoClick, currentPage = 'home' }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -46,7 +46,7 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
             {/* Logo */}
             <div
               className="flex items-center space-x-3 cursor-pointer shrink-0 whitespace-nowrap"
-              onClick={() => scrollToSection('home')}
+              onClick={() => (onLogoClick ? onLogoClick() : scrollToSection('home'))}
             >
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md overflow-hidden p-1 border border-blue-200">
                 <img
@@ -152,7 +152,7 @@ const Header = ({ onNavigate, currentPage = 'home' }) => {
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md p-1 border border-blue-200">
               <img
-                src="/images/amidhara-logo-cutout.png"
+                src="/images/amidhara-logo-cutout.webp"
                 alt="Amidhara Borewell Logo"
                 className="w-full h-full object-contain"
               />

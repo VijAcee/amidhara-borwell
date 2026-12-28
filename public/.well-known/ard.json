@@ -1,40 +1,40 @@
 {
-  "specVersion": "1.0",
-  "name": "Amidhara Borewell",
-  "description": "Borewell drilling, geophysical water point survey, casing, and submersible pump installation in Vadodara, Gujarat.",
-  "url": "https://amidhara-borewell.vercel.app",
   "entries": [
     {
-      "identifier": "https://amidhara-borewell.vercel.app/",
-      "type": "text/html",
+      "identifier": "urn:air:amidhara-borewell.vercel.app:page:home",
       "displayName": "Amidhara Borewell — Home",
+      "type": "text/html",
+      "url": "https://amidhara-borewell.vercel.app/",
       "representativeQueries": [
         "borewell drilling in Vadodara",
         "submersible pump installation Vadodara"
       ]
     },
     {
-      "identifier": "https://amidhara-borewell.vercel.app/about",
-      "type": "text/html",
+      "identifier": "urn:air:amidhara-borewell.vercel.app:page:about",
       "displayName": "About Amidhara Borewell",
+      "type": "text/html",
+      "url": "https://amidhara-borewell.vercel.app/about",
       "representativeQueries": [
         "trusted borewell contractor Vadodara",
         "borewell drilling company Gujarat"
       ]
     },
     {
-      "identifier": "https://amidhara-borewell.vercel.app/faq",
-      "type": "text/html",
+      "identifier": "urn:air:amidhara-borewell.vercel.app:page:faq",
       "displayName": "Borewell FAQ — Amidhara Borewell",
+      "type": "text/html",
+      "url": "https://amidhara-borewell.vercel.app/faq",
       "representativeQueries": [
         "borewell drilling cost in Vadodara",
         "how deep can borewell be drilled"
       ]
     },
     {
-      "identifier": "https://amidhara-borewell.vercel.app/contact",
-      "type": "text/html",
+      "identifier": "urn:air:amidhara-borewell.vercel.app:page:contact",
       "displayName": "Contact Amidhara Borewell",
+      "type": "text/html",
+      "url": "https://amidhara-borewell.vercel.app/contact",
       "representativeQueries": [
         "Amidhara Borewell phone number",
         "book borewell site survey Vadodara"

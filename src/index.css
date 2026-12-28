@@ -936,6 +936,8 @@ canvas {
   
   .contact-info-wrapper, .contact-form-wrapper {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
   
   .section-header h1 { font-size: 32px; }

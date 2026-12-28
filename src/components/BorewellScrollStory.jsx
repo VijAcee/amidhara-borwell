@@ -1,8 +1,4 @@
 import React, { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const FRAME_COUNT = 240
 
@@ -36,16 +32,26 @@ export default function BorewellScrollStory() {
     const state = { frame: 0 }
     const logoImg = new Image()
     logoImg.src = '/images/amidhara-logo-cutout.webp'
+    let gsapCtx
+    let scrollTriggerMod
+    let resizeTimer
+    let bodyObserver
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = window.innerWidth * dpr
       canvas.height = window.innerHeight * dpr
       renderFrame(Math.round(state.frame))
     }
 
+    let lastLoadedIndex = 0
     const renderFrame = (index) => {
-      const img = images[index]
+      let img = images[index]
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        img = images[lastLoadedIndex]
+      } else {
+        lastLoadedIndex = index
+      }
       if (!img || !img.complete || img.naturalWidth === 0 || !ctx2d) return
 
       const cw = canvas.width
@@ -86,100 +92,134 @@ export default function BorewellScrollStory() {
       }
     }
 
-    // Load frame 0 immediately, then preload remaining frames in small batches
+    // Defer frame loading until the user scrolls so initial mobile LCP is instant
     let cancelled = false
-    const firstImg = new Image()
-    firstImg.src = getFramePath(0)
-    firstImg.onload = () => renderFrame(0)
-    images[0] = firstImg
 
-    const loadBatch = (startIdx) => {
-      if (cancelled || startIdx >= FRAME_COUNT) return
-      const endIdx = Math.min(FRAME_COUNT, startIdx + 12)
-      for (let i = startIdx; i < endIdx; i++) {
+    // Load even frames first in paced batches (6 frames / 120ms) so fresh laptops don't choke,
+    // then fill in odd frames for full smoothness.
+    const loadPass = (indices, pos) => {
+      if (cancelled || pos >= indices.length) return false
+      const end = Math.min(indices.length, pos + 6)
+      for (let k = pos; k < end; k++) {
+        const idx = indices[k]
         const img = new Image()
-        img.src = getFramePath(i)
-        images[i] = img
+        img.src = getFramePath(idx)
+        images[idx] = img
       }
-      setTimeout(() => loadBatch(endIdx), 80)
+      setTimeout(() => {
+        if (!loadPass(indices, end) && indices[0] === 0) {
+          const oddIndices = []
+          for (let i = 1; i < FRAME_COUNT; i += 2) oddIndices.push(i)
+          loadPass(oddIndices, 0)
+        }
+      }, 120)
+      return true
     }
     let startedPreload = false
     const startPreload = () => {
       if (startedPreload || cancelled) return
       startedPreload = true
-      loadBatch(1)
+      const evenIndices = []
+      for (let i = 0; i < FRAME_COUNT; i += 2) evenIndices.push(i)
+      loadPass(evenIndices, 0)
     }
     window.addEventListener('scroll', startPreload, { once: true, passive: true })
 
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas)
 
-    const gsapCtx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: 'top top',
-          end: '+=3500',
-          scrub: 0.5,
-          pin: true,
-          anticipatePin: 1,
-        },
-      })
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([gsapMod, stMod]) => {
+      if (cancelled) return
+      const gsap = gsapMod.default
+      const { ScrollTrigger } = stMod
+      scrollTriggerMod = ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger)
 
-      // Scrub 240 frames across the full timeline (duration: 10)
-      tl.to(
-        state,
-        {
-          frame: FRAME_COUNT - 1,
-          snap: 'frame',
-          ease: 'none',
-          duration: 10,
-          onUpdate: () => renderFrame(Math.round(state.frame)),
-        },
-        0
-      )
+      gsapCtx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: container,
+            start: 'top top',
+            end: '+=3500',
+            scrub: 0.5,
+            pin: true,
+            anticipatePin: 1,
+          },
+        })
 
-      // Fade out Hero content at 35% - 45%
-      tl.to(
-        heroGroupRef.current,
-        {
-          opacity: 0,
-          x: -40,
-          duration: 1,
-          ease: 'power2.inOut',
-        },
-        3.5
-      )
+        // Scrub 240 frames across the full timeline (duration: 10)
+        tl.to(
+          state,
+          {
+            frame: FRAME_COUNT - 1,
+            snap: 'frame',
+            ease: 'none',
+            duration: 10,
+            onUpdate: () => renderFrame(Math.round(state.frame)),
+          },
+          0
+        )
 
-      // Slide in "Our Advanced Equipment" header from the right
-      tl.fromTo(
-        equipHeaderRef.current,
-        { opacity: 0, x: 100 },
-        { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out' },
-        4.6
-      )
+        // Fade out Hero content at 35% - 45%
+        tl.to(
+          heroGroupRef.current,
+          {
+            opacity: 0,
+            x: -40,
+            duration: 1,
+            ease: 'power2.inOut',
+          },
+          3.5
+        )
 
-      // Slide in each Equipment Feature from the right one-by-one
-      tl.fromTo(
-        equipItemsRef.current,
-        { opacity: 0, x: 120 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          stagger: 0.65,
-          ease: 'power3.out',
-        },
-        5.6
-      )
-    }, container)
+        // Slide in "Our Advanced Equipment" header from the right
+        tl.fromTo(
+          equipHeaderRef.current,
+          { opacity: 0, x: 100 },
+          { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out' },
+          4.6
+        )
+
+        // Slide in each Equipment Feature from the right one-by-one
+        tl.fromTo(
+          equipItemsRef.current,
+          { opacity: 0, x: 120 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            stagger: 0.65,
+            ease: 'power3.out',
+          },
+          5.6
+        )
+      }, container)
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!cancelled) ScrollTrigger.refresh()
+        })
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        bodyObserver = new ResizeObserver(() => {
+          clearTimeout(resizeTimer)
+          resizeTimer = setTimeout(() => {
+            if (!cancelled) ScrollTrigger.refresh()
+          }, 150)
+        })
+        bodyObserver.observe(document.body)
+      }
+    })
 
     return () => {
       cancelled = true
+      clearTimeout(resizeTimer)
+      if (bodyObserver) bodyObserver.disconnect()
       window.removeEventListener('scroll', startPreload)
       window.removeEventListener('resize', resizeCanvas)
-      gsapCtx.revert()
-      ScrollTrigger.getAll().forEach((t) => t.kill())
+      if (gsapCtx) gsapCtx.revert()
+      if (scrollTriggerMod) scrollTriggerMod.getAll().forEach((t) => t.kill())
       document.body.style.overflow = ''
     }
   }, [])
@@ -200,14 +240,19 @@ export default function BorewellScrollStory() {
         ref={containerRef}
         className="relative h-screen w-full overflow-hidden bg-slate-950"
       >
-      <img
-        src="/images/hero-poster.webp"
-        alt="Amidhara Borewell drilling rig in Vadodara"
-        loading="eager"
-        fetchPriority="high"
-        className="absolute inset-0 block h-full w-full object-cover"
-      />
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+      <div className="absolute inset-0 overflow-hidden w-full h-[100svh]">
+        <img
+          src="/images/hero-poster.webp"
+          alt="Amidhara Borewell drilling rig in Vadodara"
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 block h-full w-full object-cover object-center scale-[1.35] md:scale-100"
+        />
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 block h-full w-full object-cover object-center scale-[1.35] md:scale-100"
+        />
+      </div>
 
       {/* Original Hero Content (0% - 40% scroll) */}
       <div className="container relative z-10 mx-auto flex h-full items-center px-4 sm:px-6">

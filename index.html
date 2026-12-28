@@ -13,7 +13,20 @@
         document.documentElement.style.colorScheme = 'light';
       })();
     </script>
-    <link rel="preload" as="image" href="/images/hero-poster.webp" fetchpriority="high" />
+    <script>
+      (function() {
+        var p = window.location.pathname;
+        var href = p === '/faq' || p === '/about' ? '/images/faq-poster.webp' : (p === '/' ? '/images/hero-poster.webp' : '');
+        if (href) {
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = href;
+          link.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(link);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
@@ -254,7 +267,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

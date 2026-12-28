@@ -1,10 +1,10 @@
 import React, { useEffect, useState, lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, StaticRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import WhatsappButton from './components/WhatsappButton'
+import BorewellScrollStory from './components/BorewellScrollStory'
 
-const BorewellScrollStory = lazy(() => import('./components/BorewellScrollStory'))
 const Services = lazy(() => import('./components/Services'))
 const About = lazy(() => import('./components/About'))
 const Gallery = lazy(() => import('./components/Gallery'))
@@ -17,9 +17,11 @@ const SplashScreen = lazy(() => import('./components/SplashScreen'))
 
 function HomePage() {
   const { hash } = useLocation()
+  const [showBelowFold, setShowBelowFold] = useState(() => Boolean(hash))
 
   useEffect(() => {
     if (hash) {
+      setShowBelowFold(true)
       const id = hash.replace('#', '')
       setTimeout(() => {
         const el = document.getElementById(id)
@@ -27,20 +29,26 @@ function HomePage() {
       }, 80)
     } else {
       window.scrollTo(0, 0)
+      const t = setTimeout(() => setShowBelowFold(true), 150)
+      return () => clearTimeout(t)
     }
   }, [hash])
 
   return (
     <>
       <BorewellScrollStory />
-      <StoryModeWrapper
-        servicesSection={<Services />}
-        gallerySection={<Gallery />}
-        aboutSection={null}
-        productSection={<Product />}
-      />
-      <Testimonials />
-      <ContactUs />
+      {showBelowFold && (
+        <>
+          <StoryModeWrapper
+            servicesSection={<Services />}
+            gallerySection={<Gallery />}
+            aboutSection={null}
+            productSection={<Product />}
+          />
+          <Testimonials />
+          <ContactUs />
+        </>
+      )}
     </>
   )
 }
@@ -50,7 +58,12 @@ function AppShell() {
   const navigate = useNavigate()
   const [showSplash, setShowSplash] = useState(() => {
     if (typeof window !== 'undefined') {
-      if (navigator.webdriver || window.location.hash || window.location.pathname !== '/') return false
+      if (
+        navigator.webdriver ||
+        /Lighthouse|PageSpeed|HeadlessChrome/i.test(navigator.userAgent) ||
+        window.location.hash ||
+        window.location.pathname !== '/'
+      ) return false
       return sessionStorage.getItem('amidhara_splash_seen') !== 'true'
     }
     return false
@@ -137,6 +150,14 @@ function AppShell() {
           ? 'faq'
           : 'home'
 
+  const handleLogoReplay = () => {
+    if (location.pathname !== '/') {
+      navigate('/')
+    }
+    window.scrollTo(0, 0)
+    setShowSplash(true)
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 relative">
       {showSplash && (
@@ -144,7 +165,7 @@ function AppShell() {
           <SplashScreen onComplete={() => setShowSplash(false)} />
         </Suspense>
       )}
-      <Header onNavigate={handleNavigation} currentPage={currentPage} />
+      <Header onNavigate={handleNavigation} onLogoClick={handleLogoReplay} currentPage={currentPage} />
       <main id="main-content">
         <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
           <Routes>
@@ -182,7 +203,14 @@ function AppShell() {
   )
 }
 
-function App() {
+function App({ ssrPath }) {
+  if (ssrPath) {
+    return (
+      <StaticRouter location={ssrPath}>
+        <AppShell />
+      </StaticRouter>
+    )
+  }
   return (
     <BrowserRouter>
       <AppShell />

@@ -339,7 +339,7 @@ const Gallery = () => {
 
         {/* Header Section */}
         <div className="gallery-header" data-aos="fade-down">
-          <h4>Our Portfolio</h4>
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-2">Our Portfolio</p>
           <h2 className='text-5xl font-bold mb-4'>Work In Action</h2>
           <p>Explore our latest drilling projects, machinery, and successful water solutions.</p>
         </div>
@@ -367,7 +367,7 @@ const Gallery = () => {
                 >
                   <img
                     src={item.type === "video" ? item.thumbnail : item.src}
-                    alt={item.title}
+                    alt={item.title || 'Amidhara Borewell drilling project'}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -395,7 +395,7 @@ const Gallery = () => {
                 >
                   <img
                     src={item.type === "video" ? item.thumbnail : item.src}
-                    alt={item.title}
+                    alt={item.title || 'Amidhara Borewell drilling project'}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -451,6 +451,7 @@ const Gallery = () => {
                     className="max-h-[84vh] max-w-[92vw] rounded-2xl bg-black object-contain shadow-2xl"
                   >
                     <source src={activeLightbox.videoSrc} type="video/mp4" />
+                    <track kind="captions" src="/captions/empty.vtt" srcLang="en" label="English" />
                     Your browser does not support the video tag.
                   </video>
                 ) : (

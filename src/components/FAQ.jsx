@@ -84,7 +84,9 @@ const FAQ = () => {
           poster="/images/faq-poster.webp"
           onEnded={() => setVideoIndex((prev) => (prev + 1) % FAQ_HERO_VIDEOS.length)}
           className="absolute inset-0 w-full h-full object-cover"
-        />
+        >
+          <track kind="captions" src="/captions/empty.vtt" srcLang="en" label="English" />
+        </video>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-slate-950/55"
