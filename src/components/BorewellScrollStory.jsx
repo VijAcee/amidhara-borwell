@@ -254,7 +254,6 @@ export default function BorewellScrollStory() {
           src="/images/hero-poster.webp"
           alt="Amidhara Borewell drilling rig in Vadodara"
           loading="eager"
-          fetchPriority="high"
           className="absolute inset-0 block h-full w-full object-cover object-center scale-[1.35] md:scale-100"
         />
         <canvas
