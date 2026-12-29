@@ -56,18 +56,19 @@ function HomePage() {
 function AppShell() {
   const location = useLocation()
   const navigate = useNavigate()
-  const [showSplash, setShowSplash] = useState(() => {
-    if (typeof window !== 'undefined') {
-      if (
-        navigator.webdriver ||
-        /Lighthouse|PageSpeed|HeadlessChrome/i.test(navigator.userAgent) ||
-        window.location.hash ||
-        window.location.pathname !== '/'
-      ) return false
-      return sessionStorage.getItem('amidhara_splash_seen') !== 'true'
+  const [showSplash, setShowSplash] = useState(false)
+
+  useEffect(() => {
+    if (
+      !navigator.webdriver &&
+      !/Lighthouse|PageSpeed|HeadlessChrome/i.test(navigator.userAgent) &&
+      !window.location.hash &&
+      window.location.pathname === '/' &&
+      sessionStorage.getItem('amidhara_splash_seen') !== 'true'
+    ) {
+      setShowSplash(true)
     }
-    return false
-  })
+  }, [])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {

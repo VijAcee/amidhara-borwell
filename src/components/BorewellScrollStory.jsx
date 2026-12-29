@@ -170,8 +170,9 @@ export default function BorewellScrollStory() {
         )
 
         // Fade out Hero content at 35% - 45%
-        tl.to(
-          heroGroupRef.current,
+        if (heroGroupRef.current) {
+          tl.to(
+            heroGroupRef.current,
           {
             opacity: 0,
             x: -40,
@@ -200,8 +201,8 @@ export default function BorewellScrollStory() {
             stagger: 0.65,
             ease: 'power3.out',
           },
-          5.6
         )
+        }
       }, container)
 
       if (document.fonts && document.fonts.ready) {
