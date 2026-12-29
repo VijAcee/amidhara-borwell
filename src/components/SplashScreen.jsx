@@ -3,22 +3,43 @@ import { motion } from 'framer-motion'
 
 export default function SplashScreen({ onComplete }) {
   const [isExiting, setIsExiting] = useState(false)
+  const [heroReady, setHeroReady] = useState(false)
+  const [videoDone, setVideoDone] = useState(false)
 
   useEffect(() => {
-    document.documentElement.classList.remove('splash-pending')
     document.body.style.overflow = 'hidden'
+
+    const heroImg = new Image()
+    heroImg.src = '/images/hero-poster.webp'
+    const markHeroReady = () => setHeroReady(true)
+    if (heroImg.decode) {
+      heroImg.decode().then(markHeroReady).catch(markHeroReady)
+    } else {
+      heroImg.onload = markHeroReady
+      heroImg.onerror = markHeroReady
+    }
+
+    const heroFallback = setTimeout(markHeroReady, 2800)
     const fallbackTimer = setTimeout(() => {
-      setIsExiting(true)
+      setVideoDone(true)
     }, 5000)
 
     return () => {
+      clearTimeout(heroFallback)
       clearTimeout(fallbackTimer)
+      document.documentElement.classList.remove('splash-pending')
       document.body.style.overflow = ''
     }
   }, [])
 
+  useEffect(() => {
+    if (videoDone && heroReady) {
+      setIsExiting(true)
+    }
+  }, [videoDone, heroReady])
+
   const handleFinish = () => {
-    setIsExiting(true)
+    setVideoDone(true)
   }
 
   const handleExitComplete = () => {
@@ -46,6 +67,7 @@ export default function SplashScreen({ onComplete }) {
           muted
           playsInline
           preload="auto"
+          onPlaying={() => document.documentElement.classList.remove('splash-pending')}
           onEnded={handleFinish}
           onError={(e) => console.error('Splash video failed to load:', e)}
           className="h-full max-h-[100dvh] w-auto max-w-full object-contain scale-[1.02] border-0 outline-none shadow-none ring-0"
