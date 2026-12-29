@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import WhatsappButton from './components/WhatsappButton'
 import BorewellScrollStory from './components/BorewellScrollStory'
+import SplashScreen from './components/SplashScreen'
 
 const Services = lazy(() => import('./components/Services'))
 const About = lazy(() => import('./components/About'))
@@ -13,7 +14,6 @@ const FAQ = lazy(() => import('./components/FAQ'))
 const Product = lazy(() => import('./components/Product'))
 const Testimonials = lazy(() => import('./components/Testimonials'))
 const ContactUs = lazy(() => import('./components/ContactUs'))
-const SplashScreen = lazy(() => import('./components/SplashScreen'))
 
 function HomePage() {
   const { hash } = useLocation()
@@ -160,11 +160,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
-      {showSplash && (
-        <Suspense fallback={null}>
-          <SplashScreen onComplete={() => setShowSplash(false)} />
-        </Suspense>
-      )}
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
       <Header onNavigate={handleNavigation} onLogoClick={handleLogoReplay} currentPage={currentPage} />
       <main id="main-content">
         <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>

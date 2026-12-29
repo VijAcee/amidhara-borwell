@@ -104,6 +104,7 @@ export default function BorewellScrollStory() {
         const idx = indices[k]
         const img = new Image()
         img.src = getFramePath(idx)
+        img.decode().catch(() => {})
         images[idx] = img
       }
       setTimeout(() => {
@@ -148,6 +149,7 @@ export default function BorewellScrollStory() {
         })
 
         // Scrub 240 frames across the full timeline (duration: 10)
+        let rafPending = false
         tl.to(
           state,
           {
@@ -155,7 +157,14 @@ export default function BorewellScrollStory() {
             snap: 'frame',
             ease: 'none',
             duration: 10,
-            onUpdate: () => renderFrame(Math.round(state.frame)),
+            onUpdate: () => {
+              if (rafPending) return
+              rafPending = true
+              requestAnimationFrame(() => {
+                rafPending = false
+                renderFrame(Math.round(state.frame))
+              })
+            },
           },
           0
         )
@@ -250,6 +259,7 @@ export default function BorewellScrollStory() {
         />
         <canvas
           ref={canvasRef}
+          style={{ willChange: 'transform' }}
           className="absolute inset-0 block h-full w-full object-cover object-center scale-[1.35] md:scale-100"
         />
       </div>

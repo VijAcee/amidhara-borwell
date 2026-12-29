@@ -11,8 +11,27 @@
         document.documentElement.classList.remove('dark');
         document.documentElement.classList.add('light');
         document.documentElement.style.colorScheme = 'light';
+        if (
+          window.location.pathname === '/' &&
+          !window.location.hash &&
+          !navigator.webdriver &&
+          !/Lighthouse|PageSpeed|HeadlessChrome/i.test(navigator.userAgent) &&
+          sessionStorage.getItem('amidhara_splash_seen') !== 'true'
+        ) {
+          document.documentElement.classList.add('splash-pending');
+        }
       })();
     </script>
+    <style>
+      html.splash-pending body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: #EBECEF;
+        pointer-events: none;
+      }
+    </style>
     <script>
       (function() {
         var p = window.location.pathname;

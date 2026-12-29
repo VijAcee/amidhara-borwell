@@ -5,6 +5,7 @@ export default function SplashScreen({ onComplete }) {
   const [isExiting, setIsExiting] = useState(false)
 
   useEffect(() => {
+    document.documentElement.classList.remove('splash-pending')
     document.body.style.overflow = 'hidden'
     const fallbackTimer = setTimeout(() => {
       setIsExiting(true)
