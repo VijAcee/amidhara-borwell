@@ -159,6 +159,7 @@ export default function BorewellScrollStory() {
             end: '+=3500',
             scrub: 0.5,
             pin: true,
+            pinSpacing: true,
             anticipatePin: 1,
           },
         })

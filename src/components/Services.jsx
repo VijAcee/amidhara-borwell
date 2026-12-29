@@ -166,12 +166,14 @@ const Services = () => {
                 </div>
 
                 <div className="col-span-6 h-full">
-                  <div className="w-full h-full max-h-[370px] rounded-2xl overflow-hidden shadow-md">
+                  <div className="w-full h-full max-h-[370px] rounded-2xl overflow-hidden shadow-md bg-slate-100">
                     <img
                       src={service.image}
                       alt={`${service.title} in Vadodara`}
-                      loading="lazy"
+                      loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
+                      width="640"
+                      height="370"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -233,12 +235,14 @@ const Services = () => {
 
               {isOpen && (
                 <div className="px-5 pb-5 space-y-4">
-                  <div className="h-48 w-full rounded-xl overflow-hidden shadow-sm">
+                  <div className="h-48 w-full rounded-xl overflow-hidden shadow-sm bg-slate-100">
                     <img
                       src={service.image}
                       alt={`${service.title} in Vadodara`}
-                      loading="lazy"
+                      loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
+                      width="640"
+                      height="370"
                       className="w-full h-full object-cover"
                     />
                   </div>
