@@ -118,8 +118,8 @@ const FAQ = () => {
                     onClick={() => setActiveIndex(index)}
                     className={`w-full rounded-xl p-4 text-left text-sm transition-all ${
                       isActive
-                        ? "bg-white/15 border border-white/25 text-white font-medium shadow-sm"
-                        : "text-white/80 hover:text-white hover:bg-white/10 border border-transparent"
+                        ? "bg-zinc-900/90/15 border border-white/25 text-white font-medium shadow-sm"
+                        : "text-white/80 hover:text-white hover:bg-zinc-900/90/10 border border-transparent"
                     }`}
                   >
                     {faq.question}
@@ -131,7 +131,7 @@ const FAQ = () => {
 
           {/* Right Panel: Chat-Style Answer Display */}
           <div className="flex flex-col pt-6">
-            <h3 className="text-xl font-semibold text-slate-900">Answer</h3>
+            <h3 className="text-xl font-semibold text-white">Answer</h3>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex ?? 0}
@@ -142,12 +142,12 @@ const FAQ = () => {
                 className="flex flex-col gap-3 mt-4"
               >
                 {/* User's Selected Question (Right-Aligned) */}
-                <p className="self-end text-right max-w-[80%] text-sm sm:text-base text-slate-600 font-medium">
+                <p className="self-end text-right max-w-[80%] text-sm sm:text-base text-zinc-300 font-medium">
                   {selectedFaq.question}
                 </p>
 
                 {/* Amidhara Answer Bubble (Left-Aligned, Compact) */}
-                <div className="self-start w-fit max-w-[88%] bg-white text-slate-800 rounded-2xl rounded-bl-sm px-6 py-4 shadow-sm border border-blue-100/80 leading-relaxed text-[15px]">
+                <div className="self-start w-fit max-w-[88%] bg-zinc-900/90 text-slate-800 rounded-2xl rounded-bl-sm px-6 py-4 shadow-sm border border-blue-100/80 leading-relaxed text-[15px]">
                   {selectedFaq.answer}
                 </div>
 
@@ -168,7 +168,7 @@ const FAQ = () => {
               <div
                 key={index}
                 className={`rounded-xl transition-colors ${
-                  isOpen ? "bg-white/10 p-4 my-1" : ""
+                  isOpen ? "bg-zinc-900/90/10 p-4 my-1" : ""
                 }`}
               >
                 <button
@@ -176,7 +176,7 @@ const FAQ = () => {
                   onClick={() => setActiveIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
                   className={`w-full flex items-center justify-between gap-4 text-left text-[15px] font-medium text-white rounded-xl transition-colors ${
-                    isOpen ? "py-1" : "py-4 px-3 hover:bg-white/5"
+                    isOpen ? "py-1" : "py-4 px-3 hover:bg-zinc-900/90/5"
                   }`}
                 >
                   <span>{faq.question}</span>

@@ -122,12 +122,12 @@ function DiagonalReviewCard({ item, index, total, progress, isMobile }) {
         opacity,
         backgroundColor: isAlt ? "#F0F6FF" : "#FFFFFF",
       }}
-      className="absolute w-[90vw] max-w-[600px] rounded-3xl border border-slate-200/80 p-5 sm:p-9 shadow-xl"
+      className="absolute w-[90vw] max-w-[600px] rounded-3xl border border-zinc-800/80 p-5 sm:p-9 shadow-xl"
     >
       {/* Top Row: Stars + Google Review Badge */}
       <div className="flex items-center justify-between gap-3">
         {renderStars(item.rating)}
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-xs font-semibold text-zinc-200 shadow-sm">
           <FcGoogle className="h-4 w-4" />
           <span>Google Review</span>
         </div>
@@ -141,12 +141,12 @@ function DiagonalReviewCard({ item, index, total, progress, isMobile }) {
       </div>
 
       {/* Quote */}
-      <p className="my-3.5 text-sm leading-relaxed text-slate-700 sm:my-5 sm:text-lg">
+      <p className="my-3.5 text-sm leading-relaxed text-zinc-200 sm:my-5 sm:text-lg">
         &ldquo;{item.comment}&rdquo;
       </p>
 
       {/* Bottom Row: Avatar + Name + Location + Score */}
-      <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 pt-4">
+      <div className="flex items-center justify-between gap-3 border-t border-zinc-800/70 pt-4">
         <div className="flex items-center gap-3">
           <div
             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${item.bgGradient} text-sm font-bold text-white shadow-sm`}
@@ -154,11 +154,11 @@ function DiagonalReviewCard({ item, index, total, progress, isMobile }) {
             {item.initials}
           </div>
           <div>
-            <div className="flex items-center gap-1.5 text-sm font-bold text-slate-900 sm:text-base">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-white sm:text-base">
               <span>{item.name}</span>
               <FaCheckCircle className="h-3.5 w-3.5 text-blue-600" />
             </div>
-            <div className="flex items-center gap-1 text-xs text-slate-500">
+            <div className="flex items-center gap-1 text-xs text-zinc-400">
               <FaMapMarkerAlt className="h-3 w-3 text-blue-500" />
               <span>{item.location}</span>
             </div>
@@ -200,26 +200,26 @@ const Testimonials = () => {
       id="testimonials"
       ref={containerRef}
       style={{ height: `${testimonialsData.length * 65}vh` }}
-      className="relative bg-slate-50"
+      className="relative bg-zinc-900"
     >
       <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden pt-20 pb-8 sm:pt-24">
         {/* Pinned Header */}
         <div className="relative z-20 mx-auto max-w-4xl px-4 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold text-blue-700 shadow-sm">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-zinc-900/90 px-4 py-1.5 text-xs font-bold text-blue-700 shadow-sm">
             <FcGoogle className="h-4 w-4" />
             <span>Google Reviews &amp; Ratings</span>
           </div>
 
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
             What Our Clients Say About Amidhara Borewell
           </h2>
 
-          <p className="mx-auto mt-2 max-w-2xl text-xs text-slate-600 sm:text-base">
+          <p className="mx-auto mt-2 max-w-2xl text-xs text-zinc-300 sm:text-base">
             Real customer reviews for borewell drilling, pump installation, and water services across Vadodara.
           </p>
 
           {/* Summary Bar */}
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm sm:gap-4 sm:text-sm">
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/90 px-4 py-2 text-xs font-semibold text-zinc-200 shadow-sm sm:gap-4 sm:text-sm">
             <span className="font-bold text-blue-700">4.9 Google Verified Rating</span>
             <span className="hidden text-slate-300 sm:inline">|</span>
             <span>1,500+ Happy Customers Vadodara, Gujarat</span>

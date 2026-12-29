@@ -363,7 +363,7 @@ const Gallery = () => {
                 <div
                   key={`row1-${item.id}-${idx}`}
                   onClick={() => openLightbox(item)}
-                  className="w-[260px] sm:w-[300px] lg:w-[330px] aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-md shrink-0 relative group cursor-pointer"
+                  className="w-[260px] sm:w-[300px] lg:w-[330px] aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-900/90 border border-zinc-800/80 shadow-md shrink-0 relative group cursor-pointer"
                 >
                   <img
                     src={item.type === "video" ? item.thumbnail : item.src}
@@ -374,7 +374,7 @@ const Gallery = () => {
                   />
                   {item.type === "video" && (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950/15">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-blue-700 text-base shadow-lg backdrop-blur-sm">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-900/90/90 text-blue-700 text-base shadow-lg backdrop-blur-sm">
                         ▶
                       </div>
                     </div>
@@ -391,7 +391,7 @@ const Gallery = () => {
                 <div
                   key={`row2-${item.id}-${idx}`}
                   onClick={() => openLightbox(item)}
-                  className="w-[260px] sm:w-[300px] lg:w-[330px] aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-md shrink-0 relative group cursor-pointer"
+                  className="w-[260px] sm:w-[300px] lg:w-[330px] aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-900/90 border border-zinc-800/80 shadow-md shrink-0 relative group cursor-pointer"
                 >
                   <img
                     src={item.type === "video" ? item.thumbnail : item.src}
@@ -402,7 +402,7 @@ const Gallery = () => {
                   />
                   {item.type === "video" && (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-950/15">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-blue-700 text-base shadow-lg backdrop-blur-sm">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-900/90/90 text-blue-700 text-base shadow-lg backdrop-blur-sm">
                         ▶
                       </div>
                     </div>
@@ -436,7 +436,7 @@ const Gallery = () => {
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
-                  className="absolute -top-3 -right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-bold text-slate-900 shadow-lg transition hover:bg-slate-100"
+                  className="absolute -top-3 -right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900/90 text-xl font-bold text-white shadow-lg transition hover:bg-zinc-800"
                   onClick={closeLightbox}
                   aria-label="Close gallery modal"
                 >

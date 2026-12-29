@@ -67,7 +67,7 @@ useEffect(() => {
 
 
   return (
-    <section id="contact" className="py-20 bg-white relative overflow-hidden water-surface">
+    <section id="contact" className="py-20 bg-zinc-900/90 relative overflow-hidden water-surface">
       <WaterEffects variant="waves" />
       <div className="hidden md:block water-bubbles">
         <div className="water-bubble"></div>
@@ -88,7 +88,7 @@ useEffect(() => {
         <div className="contact-info-wrapper" data-aos="fade-right">
           <div className="section-header">
             <p className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-2">Get In Touch</p>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Contact Amidhara Borewell – 24/7 Support in Vadodara</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">Contact Amidhara Borewell – 24/7 Support in Vadodara</h2>
             <p>
               Ready to start your drilling project? Reach out for a free consultation, 
               site inspection, or emergency repair.
