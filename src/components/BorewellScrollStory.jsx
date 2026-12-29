@@ -198,25 +198,26 @@ export default function BorewellScrollStory() {
           3.5
         )
 
-        // Slide in "Our Advanced Equipment" header from the right
+        // Slide in "Our Advanced Equipment" header from the right (36% - 44%)
         tl.fromTo(
           equipHeaderRef.current,
           { opacity: 0, x: 100 },
-          { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out' },
-          4.6
+          { opacity: 1, x: 0, duration: 0.8, ease: 'power3.out' },
+          3.6
         )
 
-        // Slide in each Equipment Feature from the right one-by-one
+        // Slide in each Equipment Feature from the right one-by-one (40% - 64%)
         tl.fromTo(
           equipItemsRef.current,
           { opacity: 0, x: 120 },
           {
             opacity: 1,
             x: 0,
-            duration: 0.8,
-            stagger: 0.65,
+            duration: 0.6,
+            stagger: 0.45,
             ease: 'power3.out',
           },
+          4.0
         )
         }
       }, container)
