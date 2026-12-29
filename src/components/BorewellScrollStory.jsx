@@ -44,13 +44,22 @@ export default function BorewellScrollStory() {
       renderFrame(Math.round(state.frame))
     }
 
-    let lastLoadedIndex = 0
     const renderFrame = (index) => {
       let img = images[index]
       if (!img || !img.complete || img.naturalWidth === 0) {
-        img = images[lastLoadedIndex]
-      } else {
-        lastLoadedIndex = index
+        img = null
+        for (let d = 1; d < FRAME_COUNT; d++) {
+          const prev = images[index - d]
+          if (prev && prev.complete && prev.naturalWidth > 0) {
+            img = prev
+            break
+          }
+          const next = images[index + d]
+          if (next && next.complete && next.naturalWidth > 0) {
+            img = next
+            break
+          }
+        }
       }
       if (!img || !img.complete || img.naturalWidth === 0 || !ctx2d) return
 
@@ -104,6 +113,11 @@ export default function BorewellScrollStory() {
         const idx = indices[k]
         const img = new Image()
         img.src = getFramePath(idx)
+        img.onload = () => {
+          if (!cancelled && Math.round(state.frame) === idx) {
+            renderFrame(idx)
+          }
+        }
         img.decode().catch(() => {})
         images[idx] = img
       }
@@ -135,6 +149,7 @@ export default function BorewellScrollStory() {
       const { ScrollTrigger } = stMod
       scrollTriggerMod = ScrollTrigger
       gsap.registerPlugin(ScrollTrigger)
+      ScrollTrigger.config({ ignoreMobileResize: true })
 
       gsapCtx = gsap.context(() => {
         const tl = gsap.timeline({
@@ -259,7 +274,7 @@ export default function BorewellScrollStory() {
         />
         <canvas
           ref={canvasRef}
-          style={{ willChange: 'transform' }}
+          style={{ transform: 'translate3d(0,0,0)', willChange: 'transform' }}
           className="absolute inset-0 block h-full w-full object-cover object-center scale-[1.35] md:scale-100"
         />
       </div>
